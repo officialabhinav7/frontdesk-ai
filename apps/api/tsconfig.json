@@ -1,0 +1,50 @@
+
+{
+  "compilerOptions": {
+    // JavaScript version to generate
+    "target": "ES2022",
+
+    // Node.js module configuration
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    // Source code directory
+    "rootDir": "./src",
+
+    // Compiled JavaScript directory
+    "outDir": "./dist",
+
+    // Generate JavaScript files
+    "noEmit": false,
+
+    // Enable strict type checking
+    "strict": true,
+
+    // Additional type safety
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Support CommonJS dependencies
+    "esModuleInterop": true,
+
+    // Ensure consistent file naming
+    "forceConsistentCasingInFileNames": true,
+
+    // Skip dependency declaration checking
+    "skipLibCheck": true,
+
+    // Enable debugging support
+    "sourceMap": true,
+
+    // Do not generate output if errors exist
+    "noEmitOnError": true,
+
+    "types": ["node"]
+  },
+
+  // Files to compile
+  "include": ["src/**/*.ts"],
+
+  // Directories to ignore
+  "exclude": ["node_modules", "dist"]
+}
