@@ -1,0 +1,84 @@
+
+# ==========================================
+# FrontDesk AI - Git Ignore Configuration
+# ==========================================
+
+# Node.js dependencies
+node_modules/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys and credentials
+*.pem
+*.key
+*.p12
+credentials.json
+serviceAccountKey.json
+
+# Build output
+dist/
+build/
+.next/
+.vite/
+*.tsbuildinfo
+
+# Application logs
+logs/
+*.log
+npm-debug.log*
+
+# Testing and coverage reports
+coverage/
+test-results/
+playwright-report/
+.coverage
+htmlcov/
+
+# Local customer data and recordings
+uploads/
+recordings/
+transcripts/
+backups/
+
+# Local database and Redis files
+*.sqlite
+*.sqlite3
+dump.rdb
+
+# Terraform generated files and state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!example.tfvars
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.swp
+.cache/
