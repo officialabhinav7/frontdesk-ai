@@ -4,6 +4,10 @@ import type { Server } from "node:http";
 import app from "./app.js";
 import { env } from "./config/env.js";
 import { logger } from "./config/logger.js";
+import {
+    connectRedis,
+    disconnectRedis
+} from "./config/redis.js";
 
 import {
     connectDatabase,
@@ -66,6 +70,8 @@ const shutdown = async (
         }
 
         // Close MongoDB connections
+       await disconnectRedis();
+
         await disconnectDatabase();
 
         logger.info("Graceful shutdown completed");
@@ -101,6 +107,8 @@ const startServer = async (): Promise<void> => {
 
         // Connect to MongoDB first
         await connectDatabase();
+         // Connect Redis
+        await connectRedis();
 
         // Start accepting HTTP requests
         server = app.listen(env.PORT, () => {

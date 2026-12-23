@@ -5,7 +5,7 @@ import express from "express";
 
 
 // Custom error class
-
+import cookieParser from "cookie-parser";
 
 // Logging middleware
 import { requestLogger } from "./middleware/requestLogger.middleware.js";
@@ -22,7 +22,7 @@ import { notFoundHandler } from "./middleware/notFound.middleware.js";
 
 // Health routes
 import healthRoutes from "./modules/health/health.routes.js";
-
+import authRoutes from "./modules/auth/auth.routes.js";
 
 // Initialize Express application
 const app = express();
@@ -43,8 +43,7 @@ app.use(corsMiddleware);
 
 // 4. Parse JSON request bodies
 app.use(express.json({ limit: "1mb" }));
-
-
+app.use(cookieParser());
 // ================================
 // APPLICATION ROUTES
 // ================================
@@ -61,7 +60,7 @@ app.get("/", (_req, res) => {
 // Register health module
 app.use("/health", healthRoutes);
 
-
+app.use("/api/v1/auth", authRoutes);
 // ================================
 // DEVELOPMENT TEST ROUTES
 // ================================

@@ -1,5 +1,8 @@
 import mongoose from "mongoose";
 import { Router } from "express";
+import {
+    redisClient
+} from "../../config/redis.js";
 
 // Create a separate router for health endpoints
 const router = Router();
@@ -26,28 +29,39 @@ router.get("/live", (_req, res) => {
 // Check whether the application is ready
 router.get("/ready", (_req, res) => {
 
-    // Mongoose readyState 1 means connected
+    // Check MongoDB
     const isDatabaseConnected =
         mongoose.connection.readyState === 1;
 
-    // Return 503 if the database is unavailable
-    if (!isDatabaseConnected) {
 
-        res.status(503).json({
-            success: false,
-            status: "not_ready",
-            database: "disconnected"
-        });
+    // Check Redis
+    const isRedisConnected =
+        redisClient.isReady;
 
-        return;
-    }
 
-    // Application is ready to receive traffic
-    res.status(200).json({
-        success: true,
-        status: "ready",
-        database: "connected"
+    // Both dependencies must be ready
+    const isReady =
+        isDatabaseConnected && isRedisConnected;
+
+
+    res.status(isReady ? 200 : 503).json({
+
+        success: isReady,
+
+        status: isReady
+            ? "ready"
+            : "not_ready",
+
+        database: isDatabaseConnected
+            ? "connected"
+            : "disconnected",
+
+        redis: isRedisConnected
+            ? "connected"
+            : "disconnected"
+
     });
+
 });
 
 

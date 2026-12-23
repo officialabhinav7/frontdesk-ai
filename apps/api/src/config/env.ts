@@ -7,7 +7,15 @@ import { z } from "zod";
 
 // Define the rules for our environment variables
 const envSchema = z.object({
-
+     
+    REDIS_URL: z.url().refine(
+    (value) =>
+        value.startsWith("redis://") ||
+        value.startsWith("rediss://"),
+    {
+        message: "Invalid Redis connection URL"
+    }
+),
     // Application environment
     NODE_ENV: z
         .enum(["development", "production", "test"])
@@ -35,7 +43,21 @@ MONGODB_URI: z.string().min(1).refine(
     {
         message: "Invalid MongoDB connection URI"
     }
-   )  
+   )  ,
+   JWT_ACCESS_SECRET: z.string()
+    .regex(/^[a-fA-F0-9]{128}$/, {
+        message: "JWT secret must contain 128 hexadecimal characters"
+    }),
+
+JWT_ACCESS_TTL_SECONDS: z.coerce.number()
+    .int()
+    .positive()
+    .default(900),
+
+REFRESH_TOKEN_TTL_SECONDS: z.coerce.number()
+    .int()
+    .positive()
+    .default(604800)
 });
 
 // Validate the actual environment variables

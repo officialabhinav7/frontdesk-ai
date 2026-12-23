@@ -199,3 +199,42 @@ All rights reserved.
 Public access to this repository does not grant
 permission to redistribute or commercially reuse
 its contents without authorization.
+
+
+## Authentication and Session Management
+
+### Implemented
+
+- [x] User registration
+- [x] Argon2id password hashing
+- [x] User login
+- [x] JWT access token generation
+- [x] Docker-based Redis infrastructure
+- [x] Redis session management
+- [x] Independent device sessions
+- [x] Opaque refresh token generation
+- [x] Refresh token hashing
+- [x] HttpOnly refresh cookies
+- [x] Atomic refresh token rotation
+- [x] Refresh token reuse detection
+- [x] Session revocation and logout
+- [x] Trusted-origin validation for refresh and logout
+
+### In Progress
+
+- [ ] Protected API middleware
+- [ ] Immediate access token revocation
+- [ ] Authentication rate limiting
+- [ ] Email verification
+- [ ] Password reset
+- [ ] Google OAuth
+- [ ] Comprehensive authentication testing
+
+### Technical Documentation
+
+- [Session Architecture](docs/architecture/session-management.md)
+- [Authentication API](docs/api/authentication-api.md)
+- [Authentication Security](docs/security/authentication-security.md)
+
+> Authentication is under active development.
+> Runtime integration and security testing are pending.
