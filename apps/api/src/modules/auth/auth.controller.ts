@@ -11,8 +11,15 @@ import {
     registerUser,
     loginUser,
     refreshAuth,
-     logoutUser
+     logoutUser,
+    getCurrentUser
+    
 } from "./auth.service.js";
+
+
+import {
+    getAuthContext
+} from "../../utils/authContext.js";
 
 import {
     REFRESH_COOKIE_NAME,
@@ -203,6 +210,50 @@ export const logoutController: RequestHandler =
         res.status(200).json({
             success: true,
             message: "Logout successful"
+        });
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
+};
+// Get currently authenticated user
+export const getMeController: RequestHandler = async (
+    req,
+    res,
+    next
+) => {
+
+    try {
+
+        // Prevent caching of private user information
+        res.setHeader(
+            "Cache-Control",
+            "no-store"
+        );
+
+
+        // Retrieve verified authentication context
+        const { userId } = getAuthContext(req);
+
+
+        // Retrieve current user information
+        const user = await getCurrentUser(userId);
+
+
+        // Send successful response
+        res.status(200).json({
+
+            success: true,
+
+            message: "User retrieved successfully",
+
+            data: {
+                user
+            }
+
         });
 
     } catch (error) {

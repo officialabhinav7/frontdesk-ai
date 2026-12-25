@@ -238,3 +238,17 @@ its contents without authorization.
 
 > Authentication is under active development.
 > Runtime integration and security testing are pending.
+- [x] JWT authentication middleware
+- [x] Redis session verification
+- [x] Session ownership verification
+- [x] MongoDB account status verification
+- [x] Reusable authentication context
+- [x] Current user profile API
+- [x] Distributed rate limiting
+- [x] Account-based brute-force protection
+- [x] Origin-based CSRF protection
+- [ ] Authentication integration testing
+- [ ] Email verification
+- [ ] Password reset
+- [ ] Google OAuth
+- [ ] Multi-tenant authorization

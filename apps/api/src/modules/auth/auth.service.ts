@@ -3,7 +3,7 @@ import {
     createUserSession, refreshUserSession,logoutUserSession
 } from "../sessions/session.service.js";
 import {
-    findUserByEmail,
+    findUserByEmail, findUserById,
     findUserByEmailWithPassword,
     createUser
 } from "../users/user.repository.js";
@@ -188,5 +188,56 @@ export const logoutUser = async (
 ): Promise<void> => {
 
     await logoutUserSession(refreshToken);
+
+};
+// Retrieve currently authenticated user
+export const getCurrentUser = async (
+    userId: string
+) => {
+
+    // Retrieve user from MongoDB
+    const user = await findUserById(userId);
+
+
+    // Verify user exists
+    if (!user) {
+
+        throw new AppError(
+            "User account no longer exists",
+            401,
+            "USER_NOT_FOUND"
+        );
+
+    }
+
+
+    // Verify account status
+    if (user.status !== "active") {
+
+        throw new AppError(
+            "User account is not active",
+            403,
+            "ACCOUNT_INACTIVE"
+        );
+
+    }
+
+
+    // Return only safe user information
+    return {
+
+        id: user._id.toString(),
+
+        name: user.name,
+
+        email: user.email,
+
+        status: user.status,
+
+        emailVerifiedAt: user.emailVerifiedAt,
+
+        createdAt: user.createdAt
+
+    };
 
 };
