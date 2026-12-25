@@ -179,3 +179,52 @@ are pending.
 
 All request and response values shown in this
 document are illustrative examples.
+
+## Get Current User
+
+GET /api/v1/auth/me
+
+### Authentication
+
+Authorization: Bearer ACCESS_TOKEN
+
+### Success Response
+
+HTTP 200
+
+{
+    "success": true,
+    "message": "User retrieved successfully",
+    "data": {
+        "user": {
+            "id": "USER_ID",
+            "name": "Example User",
+            "email": "user@example.com",
+            "status": "active",
+            "emailVerifiedAt": null,
+            "createdAt": "ISO_DATE"
+        }
+    }
+}
+
+### Possible Errors
+
+| Status | Error Code |
+|---|---|
+| 401 | ACCESS_TOKEN_REQUIRED |
+| 401 | INVALID_AUTHORIZATION_HEADER |
+| 401 | INVALID_ACCESS_TOKEN |
+| 401 | SESSION_INVALID |
+| 401 | SESSION_USER_MISMATCH |
+| 401 | USER_NOT_FOUND |
+| 403 | ACCOUNT_INACTIVE |
+| 429 | RATE_LIMIT_EXCEEDED |
+
+The response contains only explicitly selected
+public account fields.
+
+Authentication responses must not expose password
+hashes or refresh token secrets.
+
+Runtime verification is pending.
+

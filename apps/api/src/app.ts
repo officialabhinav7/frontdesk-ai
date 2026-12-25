@@ -2,7 +2,7 @@
 import express from "express";
 
 // Environment configuration
-
+import { globalRateLimiter } from "./middleware/rateLimit.middleware.js";
 
 // Custom error class
 import cookieParser from "cookie-parser";
@@ -59,7 +59,8 @@ app.get("/", (_req, res) => {
 
 // Register health module
 app.use("/health", healthRoutes);
-
+// Global rate limiting
+app.use("/api/v1", globalRateLimiter);
 app.use("/api/v1/auth", authRoutes);
 // ================================
 // DEVELOPMENT TEST ROUTES

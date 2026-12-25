@@ -1,12 +1,11 @@
 import { Router } from "express";
 
-import type { RequestHandler } from "express";
-
 import {
     registerController,
     loginController,
     refreshController,
-    logoutController
+    logoutController,
+    getMeController
 } from "./auth.controller.js";
 
 import {
@@ -18,69 +17,70 @@ import {
     validateBody
 } from "../../middleware/validate.middleware.js";
 
-import { env } from "../../config/env.js";
+import {
+    requireAuth
+} from "../../middleware/auth.middleware.js";
 
-import { AppError } from "../../utils/AppError.js";
+import {
+    requireTrustedOrigin
+} from "../../middleware/csrf.middleware.js";
+
+import {
+    registerRateLimiter,
+    loginRateLimiter,
+    accountLoginRateLimiter,
+    refreshRateLimiter,
+    logoutRateLimiter
+} from "../../middleware/rateLimit.middleware.js";
 
 
-// Create authentication router
 const router = Router();
 
 
-// Trusted origin middleware
-const requireTrustedOrigin: RequestHandler = (
-    req,
-    _res,
-    next
-) => {
-
-    if (
-        req.get("Origin") !==
-        new URL(env.CLIENT_URL).origin
-    ) {
-
-        return next(new AppError(
-            "Untrusted request origin",
-            403,
-            "INVALID_ORIGIN"
-        ));
-
-    }
-
-    next();
-
-};
-
-
-// Registration endpoint
+// Registration
 router.post(
     "/register",
+    requireTrustedOrigin,
+    registerRateLimiter,
     validateBody(registerSchema),
     registerController
 );
 
 
-// Login endpoint
+// Login
 router.post(
     "/login",
+    requireTrustedOrigin,
+    loginRateLimiter,
     validateBody(loginSchema),
+    accountLoginRateLimiter,
     loginController
 );
 
 
-// Refresh endpoint
+// Refresh access token
 router.post(
     "/refresh",
     requireTrustedOrigin,
+    refreshRateLimiter,
     refreshController
 );
 
 
-// Logout endpoint
+// Logout
 router.post(
     "/logout",
     requireTrustedOrigin,
+    logoutRateLimiter,
     logoutController
+);
+
+
+// Get current authenticated user
+router.get(
+    "/me",
+    requireAuth,
+    getMeController
 );
 
 

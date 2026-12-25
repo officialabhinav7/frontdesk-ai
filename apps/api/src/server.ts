@@ -1,7 +1,11 @@
 
 import type { Server } from "node:http";
+await connectDatabase();
 
-import app from "./app.js";
+await connectRedis();
+// Load Express application after dependencies are ready
+const { default: app } = await import("./app.js");
+
 import { env } from "./config/env.js";
 import { logger } from "./config/logger.js";
 import {
